@@ -37,7 +37,18 @@
     "bench": "Bench",
     "unavailableSection": "Absent / Injured",
     "quitTitle": "Quit Match?",
-    "quitMessage": "Do you really want to go back to home? Current match progress will be lost."
+    "quitMessage": "Do you really want to go back to home? Current match progress will be lost.",
+    "active": "ACTIVE",
+    "entryQuestion": "SUB IN?",
+    "exitQuestion": "SUB OUT?",
+    "restore": "Restore",
+    "entryOf": "Sub In: {{name}}",
+    "exitOf": "Sub Out: {{name}}",
+    "goalUs": "Goal for Us",
+    "goalThem": "Goal for Them",
+    "rotationImminent": "Rotation Imminent",
+    "secondsremaining": "{{seconds}} seconds...",
+    "unknownTeam": "Unknown Team"
   },
   "player": {
     "goalkeeper": "Goalkeeper",

@@ -33,14 +33,29 @@
     "congrats": "Congratulazioni per la gestione!",
     "backHome": "Torna alla Home",
     "confirmFinishTitle": "Terminare la partita?",
-    "confirmFinishMessage": "Vuoi chiudere questa partita?"
+    "confirmFinishMessage": "Vuoi chiudere questa partita?",
+    "quitTitle": "Uscire dalla partita?",
+    "quitMessage": "Vuoi davvero tornare alla home? I progressi attuali andranno persi.",
+    "active": "ATTIVI",
+    "entryQuestion": "ENTRATA?",
+    "exitQuestion": "USCITA?",
+    "restore": "Ripristina",
+    "entryOf": "Entrata di {{name}}",
+    "exitOf": "Uscita di {{name}}",
+    "goalUs": "Gol per Noi",
+    "goalThem": "Gol per Loro",
+    "rotationImminent": "Rotazione Imminente",
+    "secondsremaining": "{{seconds}} secondi...",
+    "unknownTeam": "Squadra Sconosciuta"
   },
   "player": {
     "goalkeeper": "Portiere",
     "onField": "In Campo",
     "substitute": "Sostituto",
     "timePlayed": "Tempo Giocato",
-    "lastExit": "Uscita"
+    "lastExit": "Uscita",
+    "in": "ENTRATA",
+    "out": "USCITA"
   },
   "history": {
     "title": "Cronologia Partite",
@@ -77,7 +92,9 @@
     "noPlayers": "Nessun giocatore aggiunto",
     "saveAndClose": "Salva e Chiudi",
     "deletePlayerTitle": "Eliminare giocatore?",
-    "deletePlayerMessage": "Vuoi davvero rimuovere {{name}} dalla rosa?"
+    "deletePlayerMessage": "Vuoi davvero rimuovere {{name}} dalla rosa?",
+    "deleteTeamTitle": "Eliminare Squadra?",
+    "deleteTeamMessage": "Questa azione eliminerà definitivamente la squadra e i suoi giocatori."
   },
   "presetManager": {
     "title": "Impostazioni Partita",
@@ -88,6 +105,7 @@
     "validate": "Conferma Impostazioni",
     "deletePresetTitle": "Eliminare Preset?",
     "deletePresetMessage": "Vuoi eliminare il preset \"{{name}}\"?",
-    "presetDescription": "{{count}} periodi di {{duration}} • Rotazione ogni {{rotation}}"
+    "presetDescription": "{{count}} periodi di {{duration}} • Rotazione ogni {{rotation}}",
+    "countdownAlerts": "Avvisi conto alla rovescia (Vibrazione/Suono)"
   }
 }

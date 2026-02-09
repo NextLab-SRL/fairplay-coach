@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ApplicationProperties</key>
+	<dict>
+		<key>ApplicationPath</key>
+		<string>Applications/App.app</string>
+		<key>Architectures</key>
+		<array>
+			<string>arm64</string>
+		</array>
+		<key>CFBundleIdentifier</key>
+		<string>be.nextlab.fairplaycoach</string>
+		<key>CFBundleShortVersionString</key>
+		<string>1.0.0</string>
+		<key>CFBundleVersion</key>
+		<string>2</string>
+		<key>SigningIdentity</key>
+		<string>Apple Development: andy petrella (655PD53WZZ)</string>
+		<key>Team</key>
+		<string>96NYAS7C3Q</string>
+	</dict>
+	<key>ArchiveVersion</key>
+	<integer>3</integer>
+	<key>CreationDate</key>
+	<date>2026-02-09T10:41:00Z</date>
+	<key>Name</key>
+	<string>FairPlay Coach</string>
+	<key>SchemeName</key>
+	<string>FairPlay Coach</string>
+</dict>
+</plist>

@@ -33,14 +33,29 @@
     "congrats": "Parabéns pela gestão!",
     "backHome": "Voltar ao Início",
     "confirmFinishTitle": "Terminar o jogo?",
-    "confirmFinishMessage": "Deseja encerrar este jogo?"
+    "confirmFinishMessage": "Deseja encerrar este jogo?",
+    "quitTitle": "Sair do jogo?",
+    "quitMessage": "Deseja realmente voltar ao início? O progresso atual será perdido.",
+    "active": "ATIVOS",
+    "entryQuestion": "ENTRADA?",
+    "exitQuestion": "SAÍDA?",
+    "restore": "Restaurar",
+    "entryOf": "Entrada de {{name}}",
+    "exitOf": "Saída de {{name}}",
+    "goalUs": "Gol Nosso",
+    "goalThem": "Gol Deles",
+    "rotationImminent": "Rotação Iminente",
+    "secondsremaining": "{{seconds}} segundos...",
+    "unknownTeam": "Time Desconhecido"
   },
   "player": {
     "goalkeeper": "Goleiro",
     "onField": "Em Campo",
     "substitute": "Reserva",
     "timePlayed": "Tempo Jogado",
-    "lastExit": "Saída"
+    "lastExit": "Saída",
+    "in": "ENTRA",
+    "out": "SAI"
   },
   "history": {
     "title": "Histórico de Jogos",
@@ -77,7 +92,9 @@
     "noPlayers": "Nenhum jogador adicionado",
     "saveAndClose": "Salvar e Fechar",
     "deletePlayerTitle": "Excluir Jogador?",
-    "deletePlayerMessage": "Deseja realmente remover {{name}} do elenco?"
+    "deletePlayerMessage": "Deseja realmente remover {{name}} do elenco?",
+    "deleteTeamTitle": "Excluir Time?",
+    "deleteTeamMessage": "Esta ação excluirá permanentemente o time e seus jogadores."
   },
   "presetManager": {
     "title": "Configurações da Partida",
@@ -88,6 +105,7 @@
     "validate": "Validar Configurações",
     "deletePresetTitle": "Excluir Predefinição?",
     "deletePresetMessage": "Deseja excluir a predefinição \"{{name}}\"?",
-    "presetDescription": "{{count}} períodos de {{duration}} • Rotação a cada {{rotation}}"
+    "presetDescription": "{{count}} períodos de {{duration}} • Rotação a cada {{rotation}}",
+    "countdownAlerts": "Alertas de contagem regressiva (Vibrar/Som)"
   }
 }

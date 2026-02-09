@@ -188,8 +188,14 @@ const App: React.FC = () => {
       scheduleGameNotifications(periodSeconds);
       cancelGameNotifications();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [matchState]);
+  }, [matchState, periodSeconds, scheduleGameNotifications, cancelGameNotifications]);
+
+  useEffect(() => {
+    // Cleanup notifications when leaving playing state
+    if (matchState !== MatchState.PLAYING) {
+      cancelGameNotifications();
+    }
+  }, [matchState, cancelGameNotifications]);
 
   useEffect(() => {
     let interval: ReturnType<typeof setInterval>;
@@ -266,7 +272,8 @@ const App: React.FC = () => {
     setPeriodSeconds(0);
     setCurrentPeriod(1);
     setScore({ us: 0, them: 0 });
-    setMatchState(MatchState.PLAYING);
+    setScore({ us: 0, them: 0 });
+    setMatchState(MatchState.PAUSED); // Start in PAUSED state (Pre-match/Locker Room)
     setCurrentMatchEvents([{ type: 'PERIOD_START', matchTime: 0, period: 1 }]);
     setIsAlerting(false);
   };
@@ -400,7 +407,7 @@ const App: React.FC = () => {
 
   if (matchState === MatchState.SETUP) {
     return (
-      <div className="min-h-screen bg-slate-900 text-white p-6 flex flex-col justify-center max-w-lg mx-auto w-full overflow-y-auto">
+      <div className="min-h-screen bg-slate-900 text-white p-6 pb-[calc(env(safe-area-inset-bottom)+5rem)] pt-[calc(env(safe-area-inset-top)+1.5rem)] flex flex-col justify-center max-w-lg mx-auto w-full overflow-y-auto">
         <div className="text-center mb-12 animate-in fade-in slide-in-from-top duration-700">
           <div className="w-24 h-24 bg-blue-600 rounded-[2rem] mx-auto flex items-center justify-center shadow-2xl mb-8 rotate-3"><i className="fas fa-whistle text-4xl"></i></div>
           <h1 className="text-4xl font-black uppercase tracking-tighter leading-none mb-4">{t('app.title')}</h1>
@@ -425,25 +432,25 @@ const App: React.FC = () => {
               </div>
             </div>
             <div className="grid grid-cols-1 gap-3">
-              {teams.map(t => (
-                <div key={t.id} className="relative bg-slate-800 rounded-3xl p-1 shadow-xl border border-slate-700 overflow-hidden">
+              {teams.map(team => (
+                <div key={team.id} className="relative bg-slate-800 rounded-3xl p-1 shadow-xl border border-slate-700 overflow-hidden">
                   <div className="flex items-center p-5">
                     <div className="flex-grow overflow-hidden pr-20">
-                      <span className="block font-black text-xl truncate">{t.name}</span>
+                      <span className="block font-black text-xl truncate">{team.name}</span>
                       <span className="text-[10px] font-black text-slate-500 mt-1 block uppercase tracking-widest">
-                        {t.players.filter(p => !p.isAbsent).length} {t('game.active')}
+                        {team.players.filter(p => !p.isAbsent).length} {t('game.active')}
                       </span>
                     </div>
                     <button 
-                      onClick={(e) => { e.stopPropagation(); startNewMatch(t); }} 
+                      onClick={(e) => { e.stopPropagation(); startNewMatch(team); }} 
                       className="w-14 h-14 rounded-2xl bg-blue-600 flex items-center justify-center shadow-lg active:scale-90 transition-transform flex-shrink-0"
                     >
-                      <i className="fas fa-play text-white ml-1 text-lg"></i>
+                      <i className="fas fa-arrow-right text-white ml-1 text-lg"></i>
                     </button>
                   </div>
                   <div className="absolute top-5 right-24 flex gap-2 z-30">
-                    <button onClick={(e) => { e.stopPropagation(); setEditingTeamId(t.id); }} className="w-10 h-10 bg-slate-700 rounded-xl flex items-center justify-center text-blue-400 border border-slate-600 shadow-md active:scale-90"><i className="fas fa-pen text-xs"></i></button>
-                    <button type="button" onClick={(e) => { e.stopPropagation(); e.preventDefault(); deleteTeam(t.id); }} className="w-10 h-10 bg-slate-700 rounded-xl flex items-center justify-center text-red-400 border border-slate-600 shadow-md active:bg-slate-600 active:scale-90"><i className="fas fa-trash-can text-xs"></i></button>
+                    <button onClick={(e) => { e.stopPropagation(); setEditingTeamId(team.id); }} className="w-10 h-10 bg-slate-700 rounded-xl flex items-center justify-center text-blue-400 border border-slate-600 shadow-md active:scale-90"><i className="fas fa-pen text-xs"></i></button>
+                    <button type="button" onClick={(e) => { e.stopPropagation(); e.preventDefault(); deleteTeam(team.id); }} className="w-10 h-10 bg-slate-700 rounded-xl flex items-center justify-center text-red-400 border border-slate-600 shadow-md active:bg-slate-600 active:scale-90"><i className="fas fa-trash-can text-xs"></i></button>
                   </div>
                 </div>
               ))}
@@ -512,11 +519,11 @@ const App: React.FC = () => {
 
   return (
     <div className={`min-h-screen flex flex-col transition-colors duration-500 bg-slate-50 ${isAlerting ? 'alert-active' : ''}`}>
-      <header className="sticky top-0 bg-white shadow-xl z-50 p-4 pt-6 border-b border-slate-100">
+      <header className="sticky top-0 bg-white shadow-xl z-50 p-4 pt-[calc(env(safe-area-inset-top)+1rem)] border-b border-slate-100">
         <div className="flex items-center justify-between mb-2">
           <div className="w-12">
             <button onClick={resetToSetup} className="w-10 h-10 flex items-center justify-center bg-slate-100 text-slate-600 rounded-xl active:scale-90 transition-transform shadow-sm">
-              <i className="fas fa-house-chimney text-base"></i>
+              <i className="fas fa-house text-base"></i>
             </button>
           </div>
           

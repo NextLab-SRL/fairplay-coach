@@ -33,14 +33,29 @@
     "congrats": "Glückwunsch zum Management!",
     "backHome": "Zurück zur Startseite",
     "confirmFinishTitle": "Spiel beenden?",
-    "confirmFinishMessage": "Möchten Sie dieses Spiel beenden?"
+    "confirmFinishMessage": "Möchten Sie dieses Spiel beenden?",
+    "quitTitle": "Spiel verlassen?",
+    "quitMessage": "Möchten Sie wirklich zur Startseite zurückkehren? Der aktuelle Spielfortschritt geht verloren.",
+    "active": "AKTIV",
+    "entryQuestion": "EINWECHSELN?",
+    "exitQuestion": "AUSWECHSELN?",
+    "restore": "Wiederherstellen",
+    "entryOf": "Einwechslung: {{name}}",
+    "exitOf": "Auswechslung: {{name}}",
+    "goalUs": "Tor für Uns",
+    "goalThem": "Tor für Sie",
+    "rotationImminent": "Rotation steht bevor",
+    "secondsremaining": "{{seconds}} Sekunden...",
+    "unknownTeam": "Unbekanntes Team"
   },
   "player": {
     "goalkeeper": "Torwart",
     "onField": "Auf dem Feld",
     "substitute": "Ersatz",
     "timePlayed": "Gespielte Zeit",
-    "lastExit": "Ausgang"
+    "lastExit": "Ausgang",
+    "in": "EIN",
+    "out": "AUS"
   },
   "history": {
     "title": "Spielverlauf",
@@ -77,7 +92,9 @@
     "noPlayers": "Keine Spieler hinzugefügt",
     "saveAndClose": "Speichern & Schließen",
     "deletePlayerTitle": "Spieler löschen?",
-    "deletePlayerMessage": "Möchten Sie {{name}} wirklich aus dem Kader entfernen?"
+    "deletePlayerMessage": "Möchten Sie {{name}} wirklich aus dem Kader entfernen?",
+    "deleteTeamTitle": "Team löschen?",
+    "deleteTeamMessage": "Diese Aktion löscht das Team und seine Spieler dauerhaft."
   },
   "presetManager": {
     "title": "Spieleinstellungen",
@@ -88,6 +105,7 @@
     "validate": "Einstellungen bestätigen",
     "deletePresetTitle": "Vorlage löschen?",
     "deletePresetMessage": "Möchten Sie die Vorlage \"{{name}}\" löschen?",
-    "presetDescription": "{{count}} Perioden à {{duration}} • Rotation alle {{rotation}}"
+    "presetDescription": "{{count}} Perioden à {{duration}} • Rotation alle {{rotation}}",
+    "countdownAlerts": "Countdown-Warnungen (Vibration/Ton)"
   }
 }

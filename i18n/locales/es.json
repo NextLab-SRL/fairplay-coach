@@ -33,14 +33,29 @@
     "congrats": "¡Felicidades por la gestión!",
     "backHome": "Volver al Inicio",
     "confirmFinishTitle": "¿Terminar el partido?",
-    "confirmFinishMessage": "¿Quieres cerrar este partido?"
+    "confirmFinishMessage": "¿Quieres cerrar este partido?",
+    "quitTitle": "¿Salir del partido?",
+    "quitMessage": "¿Realmente quieres volver al inicio? El progreso actual se perderá.",
+    "active": "ACTIVOS",
+    "entryQuestion": "¿ENTRADA?",
+    "exitQuestion": "¿SALIDA?",
+    "restore": "Restaurar",
+    "entryOf": "Entrada de {{name}}",
+    "exitOf": "Salida de {{name}}",
+    "goalUs": "Gol Nuestro",
+    "goalThem": "Gol de Ellos",
+    "rotationImminent": "Rotación Inminente",
+    "secondsremaining": "{{seconds}} segundos...",
+    "unknownTeam": "Equipo Desconocido"
   },
   "player": {
     "goalkeeper": "Portero",
     "onField": "En Campo",
     "substitute": "Suplente",
     "timePlayed": "Tiempo Jugado",
-    "lastExit": "Salida"
+    "lastExit": "Salida",
+    "in": "ENTRA",
+    "out": "SALE"
   },
   "history": {
     "title": "Historial de Partidos",
@@ -77,7 +92,9 @@
     "noPlayers": "No hay jugadores añadidos",
     "saveAndClose": "Guardar y Cerrar",
     "deletePlayerTitle": "¿Eliminar jugador?",
-    "deletePlayerMessage": "¿Realmente quieres eliminar a {{name}} de la plantilla?"
+    "deletePlayerMessage": "¿Realmente quieres eliminar a {{name}} de la plantilla?",
+    "deleteTeamTitle": "¿Eliminar Equipo?",
+    "deleteTeamMessage": "Esta acción eliminará permanentemente el equipo y sus jugadores."
   },
   "presetManager": {
     "title": "Ajustes del Partido",
@@ -88,6 +105,7 @@
     "validate": "Validar Ajustes",
     "deletePresetTitle": "¿Eliminar Preset?",
     "deletePresetMessage": "¿Quieres eliminar el preset \"{{name}}\"?",
-    "presetDescription": "{{count}} períodos de {{duration}} • Rotación cada {{rotation}}"
+    "presetDescription": "{{count}} períodos de {{duration}} • Rotación cada {{rotation}}",
+    "countdownAlerts": "Alertas de cuenta atrás (Vibración/Sonido)"
   }
 }
