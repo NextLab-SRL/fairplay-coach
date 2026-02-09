@@ -12,9 +12,21 @@
   .pb-safe {
     padding-bottom: env(safe-area-inset-bottom);
   }
+  .pt-safe-offset-4 {
+    padding-top: 80px; /* Fallback if env fails */
+    padding-top: calc(env(safe-area-inset-top) + 60px);
+  }
+  .pt-header-safe {
+      padding-top: max(4rem, calc(env(safe-area-inset-top) + 2rem));
+  }
+}
+
+html, body, #root {
+  height: 100%;
 }
 
 body {
+  background-color: #0f172a; /* slate-900 to prevent white flashes */
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }

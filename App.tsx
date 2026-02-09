@@ -112,18 +112,25 @@ const App: React.FC = () => {
     } catch (e) {}
   }, []);
 
+  // Schedule all future notifications for the current period at once
   const scheduleGameNotifications = useCallback(async (currentPeriodSeconds: number) => {
     try {
+      // 1. Cancel existing to avoid duplicates
       await LocalNotifications.cancel({ notifications: [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }] });
 
       const now = new Date();
       const notifications = [];
 
-      // Rotation Notification
+      // 2. Calculate remaining time in period
+      const remainingPeriodSeconds = settings.periodDuration - currentPeriodSeconds;
+      
+      // 3. Rotation Notification (Next rotation only)
+      // If we are somewhat into the period, we need to find the NEXT rotation time
+      // But for simplicity/robustness, let's just schedule the very next one if it's in the future.
       const rotationCycle = currentPeriodSeconds % settings.subInterval;
       const secondsToRotation = settings.subInterval - rotationCycle;
-      
-      // Schedule main notification 15s BEFORE rotation
+
+      // Schedule main rotation notification (15s before)
       if (secondsToRotation > 15) {
         notifications.push({
           id: 1,
@@ -140,7 +147,7 @@ const App: React.FC = () => {
             title: t('game.rotationImminent'),
             body: t('game.secondsremaining', { seconds: 10 }),
             schedule: { at: new Date(now.getTime() + (secondsToRotation - 10) * 1000) },
-            sound: 'beep.wav' // Short beep
+            sound: 'beep.wav' 
           });
           // Alert at -5s
           notifications.push({
@@ -148,25 +155,24 @@ const App: React.FC = () => {
             title: t('game.rotationImminent'),
             body: t('game.secondsremaining', { seconds: 5 }),
             schedule: { at: new Date(now.getTime() + (secondsToRotation - 5) * 1000) },
-            sound: 'beep.wav' 
+            sound: 'beep.wav'
           });
         }
       }
 
-      // Period End Notification (kept at 0s for now, or move to -15s too?)
-      // Moving Period End to -15s as well for consistency
-      const secondsToPeriodEnd = settings.periodDuration - currentPeriodSeconds;
-      if (secondsToPeriodEnd > 15) {
+      // 4. Period End Notification
+      if (remainingPeriodSeconds > 15) {
         notifications.push({
           id: 2,
           title: t('notifications.periodEndTitle'),
           body: t('notifications.periodEndBody', "Fin de période dans 15 secondes !"),
-          schedule: { at: new Date(now.getTime() + (secondsToPeriodEnd - 15) * 1000) },
+          schedule: { at: new Date(now.getTime() + (remainingPeriodSeconds - 15) * 1000) },
           sound: 'whistle.wav'
         });
       }
 
       if (notifications.length > 0) {
+        console.log('Scheduling notifications:', notifications);
         await LocalNotifications.schedule({ notifications });
       }
     } catch (e) {
@@ -176,26 +182,31 @@ const App: React.FC = () => {
 
   const cancelGameNotifications = useCallback(async () => {
     try {
-      await LocalNotifications.cancel({ notifications: [{ id: 1 }, { id: 2 }] });
+      // Cancel a wider range of potential IDs to be safe
+      const pending = await LocalNotifications.getPending();
+      if (pending.notifications.length > 0) {
+        await LocalNotifications.cancel({ notifications: pending.notifications });
+      } else {
+        // Fallback manual cancel if getPending is not supported/empty but we want to be sure
+        await LocalNotifications.cancel({ notifications: [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }] });
+      }
     } catch (e) {
       console.warn('Failed to cancel notifications', e);
     }
   }, []);
 
   // Handle Notifications based on Match State
+  // Only schedule ONCE when entering PLAYING state
+  // Do NOT depend on periodSeconds to avoid rescheduling loops
   useEffect(() => {
     if (matchState === MatchState.PLAYING) {
+      // Check permission first? for now assume granted or requested earlier
       scheduleGameNotifications(periodSeconds);
+    } else {
       cancelGameNotifications();
     }
-  }, [matchState, periodSeconds, scheduleGameNotifications, cancelGameNotifications]);
-
-  useEffect(() => {
-    // Cleanup notifications when leaving playing state
-    if (matchState !== MatchState.PLAYING) {
-      cancelGameNotifications();
-    }
-  }, [matchState, cancelGameNotifications]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [matchState]); // Removed periodSeconds dependency! This is critical.
 
   useEffect(() => {
     let interval: ReturnType<typeof setInterval>;
@@ -251,6 +262,13 @@ const App: React.FC = () => {
     } else if (isAlerting && secondsToRotation > 15) {
        // Reset if we moved past the window (e.g. time adjustment) or rotation happened
        setIsAlerting(false);
+       
+       // Re-schedule for the NEXT rotation since we just passed one?
+       // If we just finished a rotation cycle (secondsToRotation jumped from ~0 to ~subInterval)
+       // We should verify if we need to schedule the NEXT alert.
+       if (matchState === MatchState.PLAYING) {
+          scheduleGameNotifications(periodSeconds);
+       }
     }
   }, [matchSeconds, periodSeconds, isAlerting, matchState, playAlertSound, settings]);
 
@@ -281,8 +299,8 @@ const App: React.FC = () => {
   const nextPeriod = () => {
     if (currentPeriod < settings.numberOfPeriods) {
       setConfirmDialog({
-        title: t('game.confirmFinishTitle'),
-        message: t('game.confirmFinishMessage'),
+        title: t('game.confirmPeriodEndTitle'),
+        message: t('game.confirmPeriodEndMessage'),
         onConfirm: () => {
           setCurrentPeriod(prev => prev + 1);
           setPeriodSeconds(0);
@@ -407,7 +425,7 @@ const App: React.FC = () => {
 
   if (matchState === MatchState.SETUP) {
     return (
-      <div className="min-h-screen bg-slate-900 text-white p-6 pb-[calc(env(safe-area-inset-bottom)+5rem)] pt-[calc(env(safe-area-inset-top)+1.5rem)] flex flex-col justify-center max-w-lg mx-auto w-full overflow-y-auto">
+      <div className="min-h-screen bg-slate-900 text-white p-6 pb-[calc(env(safe-area-inset-bottom)+5rem)] pt-[calc(env(safe-area-inset-top)+1.5rem)] flex flex-col max-w-lg mx-auto w-full">
         <div className="text-center mb-12 animate-in fade-in slide-in-from-top duration-700">
           <div className="w-24 h-24 bg-blue-600 rounded-[2rem] mx-auto flex items-center justify-center shadow-2xl mb-8 rotate-3"><i className="fas fa-whistle text-4xl"></i></div>
           <h1 className="text-4xl font-black uppercase tracking-tighter leading-none mb-4">{t('app.title')}</h1>
@@ -441,16 +459,18 @@ const App: React.FC = () => {
                         {team.players.filter(p => !p.isAbsent).length} {t('game.active')}
                       </span>
                     </div>
-                    <button 
-                      onClick={(e) => { e.stopPropagation(); startNewMatch(team); }} 
-                      className="w-14 h-14 rounded-2xl bg-blue-600 flex items-center justify-center shadow-lg active:scale-90 transition-transform flex-shrink-0"
-                    >
-                      <i className="fas fa-arrow-right text-white ml-1 text-lg"></i>
-                    </button>
-                  </div>
-                  <div className="absolute top-5 right-24 flex gap-2 z-30">
-                    <button onClick={(e) => { e.stopPropagation(); setEditingTeamId(team.id); }} className="w-10 h-10 bg-slate-700 rounded-xl flex items-center justify-center text-blue-400 border border-slate-600 shadow-md active:scale-90"><i className="fas fa-pen text-xs"></i></button>
-                    <button type="button" onClick={(e) => { e.stopPropagation(); e.preventDefault(); deleteTeam(team.id); }} className="w-10 h-10 bg-slate-700 rounded-xl flex items-center justify-center text-red-400 border border-slate-600 shadow-md active:bg-slate-600 active:scale-90"><i className="fas fa-trash-can text-xs"></i></button>
+                    <div className="flex flex-col gap-2 ml-4 w-16">
+                      <div className="flex gap-1 justify-between">
+                        <button onClick={(e) => { e.stopPropagation(); setEditingTeamId(team.id); }} className="flex-1 h-7 bg-slate-700 rounded-lg flex items-center justify-center text-blue-400 border border-slate-600 shadow-md active:scale-95"><i className="fas fa-pen text-[9px]"></i></button>
+                        <button type="button" onClick={(e) => { e.stopPropagation(); e.preventDefault(); deleteTeam(team.id); }} className="flex-1 h-7 bg-slate-700 rounded-lg flex items-center justify-center text-red-400 border border-slate-600 shadow-md active:bg-slate-600 active:scale-95"><i className="fas fa-trash-can text-[9px]"></i></button>
+                      </div>
+                      <button 
+                        onClick={(e) => { e.stopPropagation(); startNewMatch(team); }} 
+                        className="w-full h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg active:scale-95 transition-transform"
+                      >
+                        <i className="fas fa-play text-white text-sm"></i>
+                      </button>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -519,7 +539,10 @@ const App: React.FC = () => {
 
   return (
     <div className={`min-h-screen flex flex-col transition-colors duration-500 bg-slate-50 ${isAlerting ? 'alert-active' : ''}`}>
-      <header className="sticky top-0 bg-white shadow-xl z-50 p-4 pt-[calc(env(safe-area-inset-top)+1rem)] border-b border-slate-100">
+      <header 
+        className="sticky top-0 bg-white shadow-xl z-50 p-4 border-b border-slate-100"
+        style={{ paddingTop: 'calc(env(safe-area-inset-top) + 16px)' }}
+      >
         <div className="flex items-center justify-between mb-2">
           <div className="w-12">
             <button onClick={resetToSetup} className="w-10 h-10 flex items-center justify-center bg-slate-100 text-slate-600 rounded-xl active:scale-90 transition-transform shadow-sm">
@@ -608,9 +631,9 @@ const App: React.FC = () => {
         )}
 
         {isAlerting && matchState === MatchState.PLAYING && (
-          <div className="bg-orange-500 text-white p-4 rounded-2xl mb-8 flex items-center gap-4 animate-pulse shadow-lg border-2 border-orange-400">
-            <i className="fas fa-rotate text-xl"></i>
-            <p className="font-black text-xs uppercase tracking-widest">{t('game.rotationRecommended')}</p>
+          <div className="bg-orange-600 text-white p-4 rounded-2xl mb-8 flex items-center gap-4 shadow-lg border-4 border-orange-400">
+            <i className="fas fa-rotate text-2xl text-white"></i>
+            <p className="font-black text-sm uppercase tracking-widest text-white">{t('game.rotationRecommended')}</p>
           </div>
         )}
 

@@ -32,8 +32,10 @@
     "matchFinished": "Match Finished!",
     "congrats": "Congratulations on the management!",
     "backHome": "Back to Home",
-    "confirmFinishTitle": "End Match?",
+    "confirmFinishTitle": "Finish Match?",
     "confirmFinishMessage": "Do you want to finish this match?",
+    "confirmPeriodEndTitle": "End Period?",
+    "confirmPeriodEndMessage": "Do you want to end the current period?",
     "bench": "Bench",
     "unavailableSection": "Absent / Injured",
     "quitTitle": "Quit Match?",
@@ -48,7 +50,9 @@
     "goalThem": "Goal for Them",
     "rotationImminent": "Rotation Imminent",
     "secondsremaining": "{{seconds}} seconds...",
-    "unknownTeam": "Unknown Team"
+    "unknownTeam": "Unknown Team",
+    "periodStart": "Start Period {{period}}",
+    "periodEnd": "End Period {{period}}"
   },
   "player": {
     "goalkeeper": "Goalkeeper",
@@ -66,7 +70,9 @@
     "noMatches": "No matches recorded",
     "duration": "Duration",
     "score": "Score",
-    "date": "Date"
+    "date": "Date",
+    "timeline": "Timeline",
+    "finalTime": "Final Play Time"
   },
   "modal": {
     "quotaReached": "Quota Reached",

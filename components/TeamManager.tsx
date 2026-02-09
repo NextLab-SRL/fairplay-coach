@@ -33,7 +33,10 @@ const TeamManager: React.FC<TeamManagerProps> = ({ team, onUpdateTeam, onClose }
 
   return (
     <div className="fixed inset-0 z-[2000] bg-white flex flex-col animate-in slide-in-from-bottom duration-300">
-      <header className="bg-slate-900 text-white p-5 pt-7 flex items-center justify-between shadow-lg">
+      <header 
+        className="bg-slate-900 text-white p-5 flex items-center justify-between shadow-lg"
+        style={{ paddingTop: 'calc(env(safe-area-inset-top) + 16px)' }}
+      >
         <div className="flex-grow pr-4">
           <h2 className="font-black uppercase tracking-widest text-[10px] text-blue-400 mb-1">{t('teamManager.title', 'Éditeur d\'Équipe')}</h2>
           <input 

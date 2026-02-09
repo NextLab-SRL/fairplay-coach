@@ -12,8 +12,10 @@ export default {
       },
       keyframes: {
         'flash-orange': {
-          '0%, 100%': { backgroundColor: 'transparent' },
-          '50%': { backgroundColor: 'rgba(251, 146, 60, 0.2)' },
+        'flash-orange': {
+          '0%, 100%': { backgroundColor: '#f8fafc' },
+          '50%': { backgroundColor: '#fdba74' }, /* orange-300 - much more visible */
+        }
         }
       }
     },

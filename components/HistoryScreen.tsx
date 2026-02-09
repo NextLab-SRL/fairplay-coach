@@ -40,7 +40,10 @@ const HistoryScreen: React.FC<HistoryScreenProps> = ({ history, onClose, onDelet
 
   return (
     <div className="fixed inset-0 z-[2000] bg-slate-50 flex flex-col animate-in slide-in-from-bottom duration-300">
-      <header className="bg-slate-900 text-white p-5 pt-7 flex items-center justify-between shadow-lg">
+      <header 
+        className="bg-slate-900 text-white p-5 flex items-center justify-between shadow-lg"
+        style={{ paddingTop: 'calc(env(safe-area-inset-top) + 16px)' }}
+      >
         {selectedMatch ? (
           <button onClick={() => setSelectedMatch(null)} className="w-10 h-10 flex items-center justify-center bg-white/10 rounded-full active:scale-90 transition-transform">
             <i className="fas fa-arrow-left"></i>

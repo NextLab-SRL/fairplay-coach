@@ -36,6 +36,8 @@
     "backHome": "Retour à l'accueil",
     "confirmFinishTitle": "Terminer le match ?",
     "confirmFinishMessage": "Voulez-vous clôturer ce match ?",
+    "confirmPeriodEndTitle": "Fin de la période ?",
+    "confirmPeriodEndMessage": "Voulez-vous terminer la période actuelle ?",
     "bench": "Banc",
     "unavailableSection": "Absents / Blessés",
     "quitTitle": "Quitter le match ?",

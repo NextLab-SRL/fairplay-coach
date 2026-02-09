@@ -48,7 +48,10 @@ const PresetManager: React.FC<PresetManagerProps> = ({
 
   return (
     <div className="fixed inset-0 z-[2000] bg-white flex flex-col animate-in slide-in-from-bottom duration-300">
-      <header className="bg-slate-900 text-white p-5 pt-7 flex items-center justify-between shadow-lg">
+      <header 
+        className="bg-slate-900 text-white p-5 flex items-center justify-between shadow-lg"
+        style={{ paddingTop: 'calc(env(safe-area-inset-top) + 16px)' }}
+      >
         <h2 className="font-black uppercase tracking-widest text-sm text-orange-400">{t('presetManager.title', 'Réglages des Matchs')}</h2>
         <button onClick={onClose} className="w-12 h-12 flex items-center justify-center bg-white/10 rounded-full"><i className="fas fa-times text-lg"></i></button>
       </header>
