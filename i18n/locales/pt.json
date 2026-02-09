@@ -1,0 +1,93 @@
+{
+  "app": {
+    "title": "FairPlay Coach",
+    "period": "Período",
+    "totalTime": "Tempo Total",
+    "finishPeriod": "Terminar Período",
+    "finishMatch": "Terminar Jogo",
+    "pause": "Pausa",
+    "resume": "Retomar",
+    "setup": "Configuração",
+    "history": "Histórico",
+    "subtitle": "Rotação & Equilíbrio"
+  },
+  "setup": {
+    "matchConfig": "Configuração da Partida",
+    "periodDuration": "Duração do Período (min)",
+    "numberOfPeriods": "Número de Períodos",
+    "playersOnField": "Jogadores em Campo",
+    "startMatch": "Iniciar Jogo",
+    "generateDemo": "Gerar Demo",
+    "teams": "Clubes e Times",
+    "addTeam": "Novo Time"
+  },
+  "game": {
+    "timer": "TIMER",
+    "us": "Nós",
+    "them": "Eles",
+    "field": "Campo",
+    "substitutes": "Reservas",
+    "absent": "Ausentes",
+    "rotationRecommended": "Rotação Recomendada!",
+    "matchFinished": "Jogo Terminado!",
+    "congrats": "Parabéns pela gestão!",
+    "backHome": "Voltar ao Início",
+    "confirmFinishTitle": "Terminar o jogo?",
+    "confirmFinishMessage": "Deseja encerrar este jogo?"
+  },
+  "player": {
+    "goalkeeper": "Goleiro",
+    "onField": "Em Campo",
+    "substitute": "Reserva",
+    "timePlayed": "Tempo Jogado",
+    "lastExit": "Saída"
+  },
+  "history": {
+    "title": "Histórico de Jogos",
+    "details": "Detalhes do Jogo",
+    "noMatches": "Nenhum jogo registrado",
+    "duration": "Duração",
+    "score": "Placar",
+    "date": "Data"
+  },
+  "modal": {
+    "quotaReached": "Cota Atingida",
+    "subOutTitle": "Substituir {{name}}?",
+    "subInTitle": "Colocar {{name}}?",
+    "quotaMessage": "Já existem 8 jogadores em campo. Você deve substituir um jogador primeiro.",
+    "subOutMessage": "O jogador irá para o banco e seu tempo de jogo será pausado.",
+    "subInMessage": "O jogador entrará em campo e seu tempo de jogo continuará.",
+    "understood": "Entendido",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "unavailable": "Indisponível (Lesão / Cartão Vermelho)"
+  },
+  "notifications": {
+    "rotationTitle": "Hora da substituição!",
+    "rotationBody": "Rotação recomendada para o equilíbrio do time.",
+    "periodEndTitle": "Fim do período!",
+    "periodEndBody": "O tempo regulamentar acabou."
+  },
+  "teamManager": {
+    "title": "Editor de Time",
+    "teamNamePlaceholder": "Nome do time...",
+    "newPlayer": "Novo Jogador",
+    "playerNamePlaceholder": "Nome do jogador...",
+    "roster": "Elenco",
+    "noPlayers": "Nenhum jogador adicionado",
+    "saveAndClose": "Salvar e Fechar",
+    "deletePlayerTitle": "Excluir Jogador?",
+    "deletePlayerMessage": "Deseja realmente remover {{name}} do elenco?"
+  },
+  "presetManager": {
+    "title": "Configurações da Partida",
+    "rotation": "Rotação (min:seg)",
+    "savePreset": "Salvar como Predefinição",
+    "namePlaceholder": "Nome...",
+    "favorites": "Meus Favoritos",
+    "validate": "Validar Configurações",
+    "deletePresetTitle": "Excluir Predefinição?",
+    "deletePresetMessage": "Deseja excluir a predefinição \"{{name}}\"?",
+    "presetDescription": "{{count}} períodos de {{duration}} • Rotação a cada {{rotation}}"
+  }
+}

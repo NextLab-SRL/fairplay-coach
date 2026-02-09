@@ -1,0 +1,93 @@
+{
+  "app": {
+    "title": "FairPlay Coach",
+    "period": "Periode",
+    "totalTime": "Gesamte Zeit",
+    "finishPeriod": "Periode beenden",
+    "finishMatch": "Spiel beenden",
+    "pause": "Pause",
+    "resume": "Fortsetzen",
+    "setup": "Einstellungen",
+    "history": "Verlauf",
+    "subtitle": "Rotation & Gleichgewicht"
+  },
+  "setup": {
+    "matchConfig": "Spielkonfiguration",
+    "periodDuration": "Periodendauer (min)",
+    "numberOfPeriods": "Anzahl der Perioden",
+    "playersOnField": "Spieler auf dem Feld",
+    "startMatch": "Spiel starten",
+    "generateDemo": "Demo generieren",
+    "teams": "Vereine & Teams",
+    "addTeam": "Neues Team"
+  },
+  "game": {
+    "timer": "TIMER",
+    "us": "Wir",
+    "them": "Sie",
+    "field": "Feld",
+    "substitutes": "Ersatzspieler",
+    "absent": "Abwesend",
+    "rotationRecommended": "Rotation empfohlen!",
+    "matchFinished": "Spiel beendet!",
+    "congrats": "Glückwunsch zum Management!",
+    "backHome": "Zurück zur Startseite",
+    "confirmFinishTitle": "Spiel beenden?",
+    "confirmFinishMessage": "Möchten Sie dieses Spiel beenden?"
+  },
+  "player": {
+    "goalkeeper": "Torwart",
+    "onField": "Auf dem Feld",
+    "substitute": "Ersatz",
+    "timePlayed": "Gespielte Zeit",
+    "lastExit": "Ausgang"
+  },
+  "history": {
+    "title": "Spielverlauf",
+    "details": "Spieldetails",
+    "noMatches": "Keine Spiele aufgezeichnet",
+    "duration": "Dauer",
+    "score": "Ergebnis",
+    "date": "Datum"
+  },
+  "modal": {
+    "quotaReached": "Quote erreicht",
+    "subOutTitle": "{{name}} auswechseln?",
+    "subInTitle": "{{name}} einwechseln?",
+    "quotaMessage": "Es sind bereits 8 Spieler auf dem Feld. Sie müssen zuerst einen Spieler auswechseln.",
+    "subOutMessage": "Der Spieler geht auf die Bank und seine Spielzeit wird angehalten.",
+    "subInMessage": "Der Spieler betritt das Feld und seine Spielzeit wird fortgesetzt.",
+    "understood": "Verstanden",
+    "cancel": "Abbrechen",
+    "confirm": "Bestätigen",
+    "unavailable": "Nicht verfügbar (Verletzung / Rote Karte)"
+  },
+  "notifications": {
+    "rotationTitle": "Zeit für einen Wechsel!",
+    "rotationBody": "Rotation empfohlen für die Teambalance.",
+    "periodEndTitle": "Ende der Periode!",
+    "periodEndBody": "Die reguläre Spielzeit ist abgelaufen."
+  },
+  "teamManager": {
+    "title": "Team-Editor",
+    "teamNamePlaceholder": "Teamname...",
+    "newPlayer": "Neuer Spieler",
+    "playerNamePlaceholder": "Spielername...",
+    "roster": "Kader",
+    "noPlayers": "Keine Spieler hinzugefügt",
+    "saveAndClose": "Speichern & Schließen",
+    "deletePlayerTitle": "Spieler löschen?",
+    "deletePlayerMessage": "Möchten Sie {{name}} wirklich aus dem Kader entfernen?"
+  },
+  "presetManager": {
+    "title": "Spieleinstellungen",
+    "rotation": "Rotation (min:sek)",
+    "savePreset": "Als Vorlage speichern",
+    "namePlaceholder": "Name...",
+    "favorites": "Meine Favoriten",
+    "validate": "Einstellungen bestätigen",
+    "deletePresetTitle": "Vorlage löschen?",
+    "deletePresetMessage": "Möchten Sie die Vorlage \"{{name}}\" löschen?",
+    "presetDescription": "{{count}} Perioden à {{duration}} • Rotation alle {{rotation}}"
+  }
+}

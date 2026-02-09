@@ -1,0 +1,93 @@
+{
+  "app": {
+    "title": "FairPlay Coach",
+    "period": "Periode",
+    "totalTime": "Totale Tijd",
+    "finishPeriod": "Periode Beëindigen",
+    "finishMatch": "Wedstrijd Beëindigen",
+    "pause": "Pauze",
+    "resume": "Hervatten",
+    "setup": "Instellingen",
+    "history": "Geschiedenis",
+    "subtitle": "Rotatie & Balans"
+  },
+  "setup": {
+    "matchConfig": "Wedstrijd Configuratie",
+    "periodDuration": "Periode Duur (min)",
+    "numberOfPeriods": "Aantal Periodes",
+    "playersOnField": "Spelers op Veld",
+    "startMatch": "Start Wedstrijd",
+    "generateDemo": "Genereer Demo",
+    "teams": "Clubs & Teams",
+    "addTeam": "Nieuw Team"
+  },
+  "game": {
+    "timer": "TIMER",
+    "us": "Wij",
+    "them": "Zij",
+    "field": "Veld",
+    "substitutes": "Wissels",
+    "absent": "Afwezig",
+    "rotationRecommended": "Wissel Aanbevolen!",
+    "matchFinished": "Wedstrijd Afgelopen!",
+    "congrats": "Gefeliciteerd met het management!",
+    "backHome": "Terug naar Home",
+    "confirmFinishTitle": "Wedstrijd Beëindigen?",
+    "confirmFinishMessage": "Wil je deze wedstrijd beëindigen?"
+  },
+  "player": {
+    "goalkeeper": "Doelman",
+    "onField": "Op Veld",
+    "substitute": "Wissel",
+    "timePlayed": "Gespeelde Tijd",
+    "lastExit": "Uit"
+  },
+  "history": {
+    "title": "Wedstrijd Geschiedenis",
+    "details": "Wedstrijd Details",
+    "noMatches": "Geen wedstrijden opgenomen",
+    "duration": "Duur",
+    "score": "Score",
+    "date": "Datum"
+  },
+  "modal": {
+    "quotaReached": "Limiet Bereikt",
+    "subOutTitle": "{{name}} wisselen?",
+    "subInTitle": "{{name}} inbrengen?",
+    "quotaMessage": "Er staan al 8 spelers op het veld. Je moet eerst een speler wisselen.",
+    "subOutMessage": "De speler gaat naar de bank en de speeltijd wordt gepauzeerd.",
+    "subInMessage": "De speler komt het veld op en de speeltijd wordt hervat.",
+    "understood": "Begrepen",
+    "cancel": "Annuleren",
+    "confirm": "Bevestigen",
+    "unavailable": "Niet beschikbaar (Blessure / Rode Kaart)"
+  },
+  "notifications": {
+    "rotationTitle": "Tijd voor een wissel!",
+    "rotationBody": "Rotatie aanbevolen voor team balans.",
+    "periodEndTitle": "Einde van de periode!",
+    "periodEndBody": "De reguliere speeltijd is voorbij."
+  },
+  "teamManager": {
+    "title": "Team Editor",
+    "teamNamePlaceholder": "Team naam...",
+    "newPlayer": "Nieuwe Speler",
+    "playerNamePlaceholder": "Speler naam...",
+    "roster": "Selectie",
+    "noPlayers": "Geen spelers toegevoegd",
+    "saveAndClose": "Opslaan & Sluiten",
+    "deletePlayerTitle": "Speler Verwijderen?",
+    "deletePlayerMessage": "Weet je zeker dat je {{name}} uit de selectie wilt verwijderen?"
+  },
+  "presetManager": {
+    "title": "Wedstrijd Instellingen",
+    "rotation": "Rotatie (min:sec)",
+    "savePreset": "Opslaan als Preset",
+    "namePlaceholder": "Naam...",
+    "favorites": "Mijn Favorieten",
+    "validate": "Instellingen Bevestigen",
+    "deletePresetTitle": "Preset Verwijderen?",
+    "deletePresetMessage": "Wil je preset \"{{name}}\" verwijderen?",
+    "presetDescription": "{{count}} periodes van {{duration}} • Rotatie elke {{rotation}}"
+  }
+}

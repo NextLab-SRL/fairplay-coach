@@ -1,0 +1,9 @@
+{
+  "name": "FairPlay Coach - Football Subs",
+  "description": "A professional tool for football coaches to manage equitable player rotation, track playing time, and handle match timing with automated substitution alerts.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

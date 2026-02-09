@@ -1,0 +1,103 @@
+{
+  "app": {
+    "title": "FairPlay Coach",
+    "period": "Period",
+    "totalTime": "Total Time",
+    "finishPeriod": "End Period",
+    "finishMatch": "End Match",
+    "pause": "Pause",
+    "resume": "Resume",
+    "setup": "Setup",
+    "history": "History",
+    "subtitle": "Rotation & Balance"
+  },
+  "setup": {
+    "matchConfig": "Match Configuration",
+    "periodDuration": "Period Duration (min)",
+    "numberOfPeriods": "Number of Periods",
+    "playersOnField": "Players on Field",
+    "startMatch": "Start Match",
+    "generateDemo": "Generate Demo",
+    "teams": "Clubs & Teams",
+    "addTeam": "New Team"
+  },
+  "game": {
+    "timer": "TIMER",
+    "us": "Us",
+    "them": "Them",
+    "field": "Field",
+    "substitutes": "Substitutes",
+    "absent": "Absent",
+    "rotationRecommended": "Rotation Recommended!",
+    "matchFinished": "Match Finished!",
+    "congrats": "Congratulations on the management!",
+    "backHome": "Back to Home",
+    "confirmFinishTitle": "End Match?",
+    "confirmFinishMessage": "Do you want to finish this match?",
+    "bench": "Bench",
+    "unavailableSection": "Absent / Injured",
+    "quitTitle": "Quit Match?",
+    "quitMessage": "Do you really want to go back to home? Current match progress will be lost."
+  },
+  "player": {
+    "goalkeeper": "Goalkeeper",
+    "onField": "On Field",
+    "onBench": "On Bench",
+    "substitute": "Substitute",
+    "timePlayed": "Time Played",
+    "lastExit": "Exit",
+    "in": "IN",
+    "out": "OUT"
+  },
+  "history": {
+    "title": "Match History",
+    "details": "Match Details",
+    "noMatches": "No matches recorded",
+    "duration": "Duration",
+    "score": "Score",
+    "date": "Date"
+  },
+  "modal": {
+    "quotaReached": "Quota Reached",
+    "subOutTitle": "Sub Out {{name}}?",
+    "subInTitle": "Sub In {{name}}?",
+    "quotaMessage": "There are already 8 players on the field. You must sub out a player first.",
+    "subOutMessage": "The player will join the bench and their play time will be paused.",
+    "subInMessage": "The player will enter the field and their play time will resume.",
+    "understood": "Understood",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "unavailable": "Unavailable (Injury / Red Card)"
+  },
+  "notifications": {
+    "rotationTitle": "Rotation Time!",
+    "rotationBody": "Recommended rotation for team balance.",
+    "periodEndTitle": "End of Period!",
+    "periodEndBody": "The regulation time is over."
+  },
+  "teamManager": {
+    "title": "Team Editor",
+    "teamNamePlaceholder": "Team name...",
+    "newPlayer": "New Player",
+    "playerNamePlaceholder": "Player name...",
+    "roster": "Roster",
+    "noPlayers": "No players added",
+    "saveAndClose": "Save & Close",
+    "deletePlayerTitle": "Delete Player?",
+    "deletePlayerMessage": "Do you really want to remove {{name}} from the roster?",
+    "deleteTeamTitle": "Delete Team?",
+    "deleteTeamMessage": "This action will permanently delete the team and its players."
+  },
+  "presetManager": {
+    "title": "Match Settings",
+    "rotation": "Rotation (min:sec)",
+    "savePreset": "Save as Preset",
+    "namePlaceholder": "Name...",
+    "favorites": "My Favorites",
+    "validate": "Validate Settings",
+    "deletePresetTitle": "Delete Preset?",
+    "deletePresetMessage": "Do you want to delete the preset \"{{name}}\"?",
+    "presetDescription": "{{count}} periods of {{duration}} • Rotation every {{rotation}}",
+    "countdownAlerts": "Countdown Alerts (Vibrate/Sound)"
+  }
+}

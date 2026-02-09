@@ -1,0 +1,93 @@
+{
+  "app": {
+    "title": "FairPlay Coach",
+    "period": "Periodo",
+    "totalTime": "Tempo Totale",
+    "finishPeriod": "Termina Periodo",
+    "finishMatch": "Termina Partita",
+    "pause": "Pausa",
+    "resume": "Riprendi",
+    "setup": "Impostazioni",
+    "history": "Cronologia",
+    "subtitle": "Rotazione & Equilibrio"
+  },
+  "setup": {
+    "matchConfig": "Configurazione Partita",
+    "periodDuration": "Durata Periodo (min)",
+    "numberOfPeriods": "Numero di Periodi",
+    "playersOnField": "Giocatori in Campo",
+    "startMatch": "Inizia Partita",
+    "generateDemo": "Genera Demo",
+    "teams": "Club e Squadre",
+    "addTeam": "Nuova Squadra"
+  },
+  "game": {
+    "timer": "TIMER",
+    "us": "Noi",
+    "them": "Loro",
+    "field": "Campo",
+    "substitutes": "Sostituti",
+    "absent": "Assenti",
+    "rotationRecommended": "Rotazione Consigliata!",
+    "matchFinished": "Partita Terminata!",
+    "congrats": "Congratulazioni per la gestione!",
+    "backHome": "Torna alla Home",
+    "confirmFinishTitle": "Terminare la partita?",
+    "confirmFinishMessage": "Vuoi chiudere questa partita?"
+  },
+  "player": {
+    "goalkeeper": "Portiere",
+    "onField": "In Campo",
+    "substitute": "Sostituto",
+    "timePlayed": "Tempo Giocato",
+    "lastExit": "Uscita"
+  },
+  "history": {
+    "title": "Cronologia Partite",
+    "details": "Dettagli Partita",
+    "noMatches": "Nessuna partita registrata",
+    "duration": "Durata",
+    "score": "Punteggio",
+    "date": "Data"
+  },
+  "modal": {
+    "quotaReached": "Quota Raggiunta",
+    "subOutTitle": "Sostituire {{name}}?",
+    "subInTitle": "Inserire {{name}}?",
+    "quotaMessage": "Ci sono già 8 giocatori in campo. Devi prima sostituire un giocatore.",
+    "subOutMessage": "Il giocatore andrà in panchina e il suo tempo di gioco sarà sospeso.",
+    "subInMessage": "Il giocatore entrerà in campo e il suo tempo di gioco riprenderà.",
+    "understood": "Ho capito",
+    "cancel": "Annulla",
+    "confirm": "Conferma",
+    "unavailable": "Non disponibile (Infortunio / Cartellino Rosso)"
+  },
+  "notifications": {
+    "rotationTitle": "È ora del cambio!",
+    "rotationBody": "Rotazione consigliata per l'equilibrio della squadra.",
+    "periodEndTitle": "Fine del periodo!",
+    "periodEndBody": "Il tempo regolamentare è scaduto."
+  },
+  "teamManager": {
+    "title": "Modifica Squadra",
+    "teamNamePlaceholder": "Nome squadra...",
+    "newPlayer": "Nuovo Giocatore",
+    "playerNamePlaceholder": "Nome giocatore...",
+    "roster": "Rosa",
+    "noPlayers": "Nessun giocatore aggiunto",
+    "saveAndClose": "Salva e Chiudi",
+    "deletePlayerTitle": "Eliminare giocatore?",
+    "deletePlayerMessage": "Vuoi davvero rimuovere {{name}} dalla rosa?"
+  },
+  "presetManager": {
+    "title": "Impostazioni Partita",
+    "rotation": "Rotazione (min:sec)",
+    "savePreset": "Salva come Preset",
+    "namePlaceholder": "Nome...",
+    "favorites": "I Miei Preferiti",
+    "validate": "Conferma Impostazioni",
+    "deletePresetTitle": "Eliminare Preset?",
+    "deletePresetMessage": "Vuoi eliminare il preset \"{{name}}\"?",
+    "presetDescription": "{{count}} periodi di {{duration}} • Rotazione ogni {{rotation}}"
+  }
+}
