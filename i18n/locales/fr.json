@@ -29,6 +29,7 @@
     "substitutes": "Remplaçants",
     "absent": "Absents",
     "rotationRecommended": "Rotation recommandée !",
+    "stopAlarm": "STOP",
     "periodStart": "Début Période {{period}}",
     "periodEnd": "Fin Période {{period}}",
     "matchFinished": "Match Terminé !",
@@ -90,7 +91,9 @@
     "rotationTitle": "C'est l'heure du changement !",
     "rotationBody": "Rotation recommandée pour l'équilibre de l'équipe.",
     "periodEndTitle": "Fin de la période !",
-    "periodEndBody": "Le temps réglementaire est écoulé."
+    "periodEndBody": "Le temps réglementaire est écoulé.",
+    "backgroundWarningTitle": "Alarme en pause",
+    "backgroundWarningBody": "Gardez l'application ouverte pour entendre l'alarme de rotation continue !"
   },
   "teamManager": {
     "title": "Éditeur d'Équipe",

@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { KeepAwake } from '@capacitor-community/keep-awake';
 import { LocalNotifications } from '@capacitor/local-notifications';
+import { App as CapacitorApp } from '@capacitor/app';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { Player, MatchState, MatchSettings, Team, MatchPreset, MatchRecord, MatchEvent } from './types';
 import { INITIAL_TEAM, DEFAULT_PRESETS } from './constants';
@@ -30,6 +31,7 @@ const App: React.FC = () => {
   const [activeTeamId, setActiveTeamId] = useState<string | null>(null);
   const [selectedPlayerId, setSelectedPlayerId] = useState<number | null>(null);
   const [isAlerting, setIsAlerting] = useState(false);
+  const [isAlarmMuted, setIsAlarmMuted] = useState(false);
   const [editingTeamId, setEditingTeamId] = useState<string | null>(null);
   const [isPresetManagerOpen, setIsPresetManagerOpen] = useState(false);
   const [score, setScore] = useState({ us: 0, them: 0 });
@@ -231,10 +233,37 @@ const App: React.FC = () => {
     return () => clearInterval(interval);
   }, [matchState]);
 
+  useEffect(() => {
+    let alarmInterval: ReturnType<typeof setInterval>;
+    if (isAlerting && matchState === MatchState.PLAYING && !isAlarmMuted) {
+      alarmInterval = setInterval(() => {
+        playAlertSound('hard');
+        try { Haptics.impact({ style: ImpactStyle.Heavy }); } catch(e){}
+      }, 1000);
+    }
+    return () => clearInterval(alarmInterval);
+  }, [isAlerting, matchState, isAlarmMuted, playAlertSound]);
 
-
-
-
+  useEffect(() => {
+    const listener = CapacitorApp.addListener('appStateChange', ({ isActive }) => {
+      if (!isActive && matchState === MatchState.PLAYING) {
+        LocalNotifications.schedule({
+          notifications: [
+            {
+              id: 99,
+              title: t('notifications.backgroundWarningTitle', 'Alarme Suspendue'),
+              body: t('notifications.backgroundWarningBody', "Gardez l'application ouverte pour entendre l'alarme de rotation continue en direct !"),
+              schedule: { at: new Date(Date.now() + 1000) },
+              sound: 'beep.wav'
+            }
+          ]
+        }).catch(console.error);
+      }
+    });
+    return () => {
+      listener.then(l => l.remove()).catch(console.error);
+    };
+  }, [matchState, t]);
 
   useEffect(() => {
     if (matchSeconds === 0 || matchState !== MatchState.PLAYING) return;
@@ -247,21 +276,11 @@ const App: React.FC = () => {
     if (secondsToRotation <= 15 && secondsToRotation > 0) {
       if (!isAlerting) setIsAlerting(true);
       
-      // Periodic alerts (15s, 10s, 5s)
-      if (settings.countdownAlerts) {
-        // Robust check: if we just crossed a threshold (or are exactly on it)
-        // Since the timer might jump (e.g. background), we might miss exact seconds.
-        // But for visual/sound feedback in foreground, we just check equality or ranges if we want to be super safe. 
-        // Given the delta logic, we are reasonably safe to check exact seconds if delta is 1, but if delta > 1 we might skip.
-        // For simplicity and "good enough" for now given the issue description:
-        if (secondsToRotation === 15 || secondsToRotation === 10 || secondsToRotation === 5) {
-             playAlertSound('soft');
-             try { Haptics.impact({ style: ImpactStyle.Heavy }); } catch(e){}
-        }
-      }
+      // Periodic alerts are handled by the new interval useEffect
     } else if (isAlerting && secondsToRotation > 15) {
        // Reset if we moved past the window (e.g. time adjustment) or rotation happened
        setIsAlerting(false);
+       setIsAlarmMuted(false);
        
        // Re-schedule for the NEXT rotation since we just passed one?
        // If we just finished a rotation cycle (secondsToRotation jumped from ~0 to ~subInterval)
@@ -270,7 +289,7 @@ const App: React.FC = () => {
           scheduleGameNotifications(periodSeconds);
        }
     }
-  }, [matchSeconds, periodSeconds, isAlerting, matchState, playAlertSound, settings]);
+  }, [matchSeconds, periodSeconds, isAlerting, matchState, playAlertSound, settings, isAlarmMuted]);
 
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -294,6 +313,7 @@ const App: React.FC = () => {
     setMatchState(MatchState.PAUSED); // Start in PAUSED state (Pre-match/Locker Room)
     setCurrentMatchEvents([{ type: 'PERIOD_START', matchTime: 0, period: 1 }]);
     setIsAlerting(false);
+    setIsAlarmMuted(false);
   };
 
   const nextPeriod = () => {
@@ -306,6 +326,7 @@ const App: React.FC = () => {
           setPeriodSeconds(0);
           setMatchState(MatchState.IDLE);
           setIsAlerting(false);
+          setIsAlarmMuted(false);
           playAlertSound('soft');
         }
       });
@@ -343,6 +364,7 @@ const App: React.FC = () => {
         setMatchSeconds(0);
         setPeriodSeconds(0);
         setIsAlerting(false);
+        setIsAlarmMuted(false);
       }
     });
   };
@@ -562,7 +584,11 @@ const App: React.FC = () => {
                 onClick={() => setMatchState(matchState === MatchState.PLAYING ? MatchState.PAUSED : MatchState.PLAYING)} 
                 className={`w-12 h-12 rounded-xl flex items-center justify-center text-white shadow-lg active:scale-90 ${matchState === MatchState.PLAYING ? 'bg-orange-500' : 'bg-green-500'}`}
               >
-                <i className={`fas ${matchState === MatchState.PLAYING ? 'fa-pause' : 'fa-play'} text-lg`}></i>
+                {matchState === MatchState.PLAYING ? (
+                  <i key="pause" className="fas fa-pause text-lg"></i>
+                ) : (
+                  <i key="play" className="fas fa-play text-lg pl-1"></i>
+                )}
               </button>
             ) : (
                <div className="w-12 h-12 bg-slate-200 rounded-xl flex items-center justify-center text-slate-400">
@@ -632,8 +658,16 @@ const App: React.FC = () => {
 
         {isAlerting && matchState === MatchState.PLAYING && (
           <div className="bg-orange-600 text-white p-4 rounded-2xl mb-8 flex items-center gap-4 shadow-lg border-4 border-orange-400">
-            <i className="fas fa-rotate text-2xl text-white"></i>
-            <p className="font-black text-sm uppercase tracking-widest text-white">{t('game.rotationRecommended')}</p>
+            <i className="fas fa-rotate text-2xl text-white animate-spin-slow"></i>
+            <p className="font-black text-sm uppercase tracking-widest text-white flex-grow">{t('game.rotationRecommended')}</p>
+            {!isAlarmMuted && (
+              <button 
+                onClick={(e) => { e.stopPropagation(); setIsAlarmMuted(true); }}
+                className="bg-red-600 text-white px-4 py-2 rounded-xl font-black text-xs uppercase shadow-md active:scale-95 transition-transform"
+              >
+                {t('game.stopAlarm', 'STOP')}
+              </button>
+            )}
           </div>
         )}
 

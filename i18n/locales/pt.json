@@ -29,6 +29,7 @@
     "substitutes": "Reservas",
     "absent": "Ausentes",
     "rotationRecommended": "Rotação Recomendada!",
+    "stopAlarm": "STOP",
     "matchFinished": "Jogo Terminado!",
     "congrats": "Parabéns pela gestão!",
     "backHome": "Voltar ao Início",
@@ -81,7 +82,9 @@
     "rotationTitle": "Hora da substituição!",
     "rotationBody": "Rotação recomendada para o equilíbrio do time.",
     "periodEndTitle": "Fim do período!",
-    "periodEndBody": "O tempo regulamentar acabou."
+    "periodEndBody": "O tempo regulamentar acabou.",
+    "backgroundWarningTitle": "Alarme em Pausa",
+    "backgroundWarningBody": "Mantenha o aplicativo aberto para ouvir o alarme de rotação contínua!"
   },
   "teamManager": {
     "title": "Editor de Time",

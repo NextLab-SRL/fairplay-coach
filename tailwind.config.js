@@ -2,6 +2,7 @@
 export default {
   content: [
     "./index.html",
+    "./*.{js,ts,jsx,tsx}",
     "./src/**/*.{js,ts,jsx,tsx}",
     "./components/**/*.{js,ts,jsx,tsx}"
   ],
@@ -12,10 +13,8 @@ export default {
       },
       keyframes: {
         'flash-orange': {
-        'flash-orange': {
           '0%, 100%': { backgroundColor: '#f8fafc' },
           '50%': { backgroundColor: '#fdba74' }, /* orange-300 - much more visible */
-        }
         }
       }
     },

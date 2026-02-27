@@ -29,6 +29,7 @@
     "substitutes": "Suplentes",
     "absent": "Ausentes",
     "rotationRecommended": "¡Rotación Recomendada!",
+    "stopAlarm": "STOP",
     "matchFinished": "¡Partido Terminado!",
     "congrats": "¡Felicidades por la gestión!",
     "backHome": "Volver al Inicio",
@@ -78,10 +79,12 @@
     "unavailable": "No disponible (Lesión / Tarjeta Roja)"
   },
   "notifications": {
-    "rotationTitle": "¡Hora del cambio!",
+    "rotationTitle": "¡Hora de rotación!",
     "rotationBody": "Rotación recomendada para el equilibrio del equipo.",
     "periodEndTitle": "¡Fin del período!",
-    "periodEndBody": "El tiempo reglamentario ha terminado."
+    "periodEndBody": "El tiempo reglamentario ha terminado.",
+    "backgroundWarningTitle": "Alarma en pausa",
+    "backgroundWarningBody": "¡Mantén la aplicación abierta para escuchar la alarma de rotación continua!"
   },
   "teamManager": {
     "title": "Editor de Equipo",

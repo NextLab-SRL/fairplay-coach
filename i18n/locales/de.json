@@ -29,6 +29,7 @@
     "substitutes": "Ersatzspieler",
     "absent": "Abwesend",
     "rotationRecommended": "Rotation empfohlen!",
+    "stopAlarm": "STOP",
     "matchFinished": "Spiel beendet!",
     "congrats": "Glückwunsch zum Management!",
     "backHome": "Zurück zur Startseite",
@@ -78,10 +79,12 @@
     "unavailable": "Nicht verfügbar (Verletzung / Rote Karte)"
   },
   "notifications": {
-    "rotationTitle": "Zeit für einen Wechsel!",
-    "rotationBody": "Rotation empfohlen für die Teambalance.",
-    "periodEndTitle": "Ende der Periode!",
-    "periodEndBody": "Die reguläre Spielzeit ist abgelaufen."
+    "rotationTitle": "Wechselzeit!",
+    "rotationBody": "Empfohlener Wechsel für die Teambalance.",
+    "periodEndTitle": "Spielzeitende!",
+    "periodEndBody": "Die reguläre Spielzeit ist abgelaufen.",
+    "backgroundWarningTitle": "Alarm Pausiert",
+    "backgroundWarningBody": "Lassen Sie die App geöffnet, um den fortlaufenden Rotationsalarm zu hören!"
   },
   "teamManager": {
     "title": "Team-Editor",

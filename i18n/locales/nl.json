@@ -29,6 +29,7 @@
     "substitutes": "Wissels",
     "absent": "Afwezig",
     "rotationRecommended": "Wissel Aanbevolen!",
+    "stopAlarm": "STOP",
     "matchFinished": "Wedstrijd Afgelopen!",
     "congrats": "Gefeliciteerd met het management!",
     "backHome": "Terug naar Home",
@@ -81,7 +82,9 @@
     "rotationTitle": "Tijd voor een wissel!",
     "rotationBody": "Rotatie aanbevolen voor team balans.",
     "periodEndTitle": "Einde van de periode!",
-    "periodEndBody": "De reguliere speeltijd is voorbij."
+    "periodEndBody": "De reguliere speeltijd is voorbij.",
+    "backgroundWarningTitle": "Alarm Gepauzeerd",
+    "backgroundWarningBody": "Houd de app open om het continue rotatiealarm te horen!"
   },
   "teamManager": {
     "title": "Team Editor",

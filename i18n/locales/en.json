@@ -29,6 +29,7 @@
     "substitutes": "Substitutes",
     "absent": "Absent",
     "rotationRecommended": "Rotation Recommended!",
+    "stopAlarm": "STOP",
     "matchFinished": "Match Finished!",
     "congrats": "Congratulations on the management!",
     "backHome": "Back to Home",
@@ -90,7 +91,9 @@
     "rotationTitle": "Rotation Time!",
     "rotationBody": "Recommended rotation for team balance.",
     "periodEndTitle": "End of Period!",
-    "periodEndBody": "The regulation time is over."
+    "periodEndBody": "The regulation time is over.",
+    "backgroundWarningTitle": "Alarm Paused",
+    "backgroundWarningBody": "Keep the app open to hear the continuous rotation alarm!"
   },
   "teamManager": {
     "title": "Team Editor",
