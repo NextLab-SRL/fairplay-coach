@@ -295,17 +295,6 @@ const App: React.FC = () => {
       if (!isActive && matchState === MatchState.PLAYING) {
         // App going to background: we can't play HTML5 audio, schedule native OS notifications!
         scheduleGameNotifications(periodSecondsRef.current);
-        LocalNotifications.schedule({
-          notifications: [
-            {
-              id: 99,
-              title: t('notifications.backgroundWarningTitle', 'Alarme de fond activée'),
-              body: t('notifications.backgroundWarningBody', "La notification de rotation automatique fonctionnera même écran verrouillé."),
-              schedule: { at: new Date(Date.now() + 1000) },
-              sound: undefined
-            }
-          ]
-        }).catch(console.error);
       } else if (isActive) {
         // App is back in foreground: clear native OS notifications so they don't overlap with our HTML5 audio!
         cancelGameNotifications();
