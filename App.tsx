@@ -15,6 +15,7 @@ import PresetManager from './components/PresetManager';
 import HistoryScreen from './components/HistoryScreen';
 import ConfirmDialog from './components/ConfirmDialog';
 
+import versionInfo from './version.json';
 import { useTranslation } from 'react-i18next';
 
 const App: React.FC = () => {
@@ -565,7 +566,7 @@ const App: React.FC = () => {
         )}
         
         <div className="mt-auto pt-8 text-center text-[9px] font-black text-slate-700 uppercase tracking-widest opacity-60">
-          FairPlay Coach v1.0.6<br/>
+          FairPlay Coach v1.0.6 (build {versionInfo.hash} - {versionInfo.date})<br/>
           &copy; {new Date().getFullYear()} NextLab
         </div>
 

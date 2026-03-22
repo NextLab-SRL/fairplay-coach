@@ -24,3 +24,4 @@ android-keystore
 *.njsproj
 *.sln
 *.sw?
+version.json
