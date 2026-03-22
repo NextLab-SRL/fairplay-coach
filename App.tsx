@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { KeepAwake } from '@capacitor-community/keep-awake';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { App as CapacitorApp } from '@capacitor/app';
@@ -27,6 +27,9 @@ const App: React.FC = () => {
   const [matchSeconds, setMatchSeconds] = useState(0); 
   const [periodSeconds, setPeriodSeconds] = useState(0);
   const [currentPeriod, setCurrentPeriod] = useState(1);
+  const periodSecondsRef = useRef(0);
+  useEffect(() => { periodSecondsRef.current = periodSeconds; }, [periodSeconds]);
+  
   const [matchState, setMatchState] = useState<MatchState>(MatchState.SETUP);
   const [activeTeamId, setActiveTeamId] = useState<string | null>(null);
   const [selectedPlayerId, setSelectedPlayerId] = useState<number | null>(null);
@@ -139,7 +142,7 @@ const App: React.FC = () => {
           title: t('notifications.rotationTitle'),
           body: t('notifications.rotationBody', "Rotation dans 15 secondes !"),
           schedule: { at: new Date(now.getTime() + (secondsToRotation - 15) * 1000) },
-          sound: 'beep.wav'
+          sound: 'rotation_alarm.wav'
         });
 
         if (settings.countdownAlerts) {
@@ -197,14 +200,10 @@ const App: React.FC = () => {
     }
   }, []);
 
-  // Handle Notifications based on Match State
-  // Only schedule ONCE when entering PLAYING state
-  // Do NOT depend on periodSeconds to avoid rescheduling loops
+  // Note: We no longer schedule immediately on PLAYING for foreground.
+  // Instead, we only schedule when the app goes into the BACKGROUND.
   useEffect(() => {
-    if (matchState === MatchState.PLAYING) {
-      // Check permission first? for now assume granted or requested earlier
-      scheduleGameNotifications(periodSeconds);
-    } else {
+    if (matchState !== MatchState.PLAYING) {
       cancelGameNotifications();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -233,31 +232,43 @@ const App: React.FC = () => {
     return () => clearInterval(interval);
   }, [matchState]);
 
+  const alarmAudio = useMemo(() => new Audio('rotation_alarm.wav'), []);
+
   useEffect(() => {
     let alarmInterval: ReturnType<typeof setInterval>;
     if (isAlerting && matchState === MatchState.PLAYING && !isAlarmMuted) {
+      alarmAudio.loop = true;
+      alarmAudio.play().catch(e => console.log('Audio playback failed', e));
       alarmInterval = setInterval(() => {
-        playAlertSound('hard');
         try { Haptics.impact({ style: ImpactStyle.Heavy }); } catch(e){}
       }, 1000);
     }
-    return () => clearInterval(alarmInterval);
-  }, [isAlerting, matchState, isAlarmMuted, playAlertSound]);
+    return () => {
+      clearInterval(alarmInterval);
+      alarmAudio.pause();
+      alarmAudio.currentTime = 0;
+    };
+  }, [isAlerting, matchState, isAlarmMuted, alarmAudio]);
 
   useEffect(() => {
     const listener = CapacitorApp.addListener('appStateChange', ({ isActive }) => {
       if (!isActive && matchState === MatchState.PLAYING) {
+        // App going to background: we can't play HTML5 audio, schedule native OS notifications!
+        scheduleGameNotifications(periodSecondsRef.current);
         LocalNotifications.schedule({
           notifications: [
             {
               id: 99,
-              title: t('notifications.backgroundWarningTitle', 'Alarme Suspendue'),
-              body: t('notifications.backgroundWarningBody', "Gardez l'application ouverte pour entendre l'alarme de rotation continue en direct !"),
+              title: t('notifications.backgroundWarningTitle', 'Alarme de fond activée'),
+              body: t('notifications.backgroundWarningBody', "La notification de rotation automatique fonctionnera même écran verrouillé."),
               schedule: { at: new Date(Date.now() + 1000) },
-              sound: 'beep.wav'
+              sound: undefined
             }
           ]
         }).catch(console.error);
+      } else if (isActive) {
+        // App is back in foreground: clear native OS notifications so they don't overlap with our HTML5 audio!
+        cancelGameNotifications();
       }
     });
     return () => {
@@ -281,12 +292,8 @@ const App: React.FC = () => {
        // Reset if we moved past the window (e.g. time adjustment) or rotation happened
        setIsAlerting(false);
        setIsAlarmMuted(false);
-       
-       // Re-schedule for the NEXT rotation since we just passed one?
-       // If we just finished a rotation cycle (secondsToRotation jumped from ~0 to ~subInterval)
-       // We should verify if we need to schedule the NEXT alert.
-       if (matchState === MatchState.PLAYING) {
-          scheduleGameNotifications(periodSeconds);
+       if (matchState === MatchState.PLAYING && false) {
+          // legacy code 
        }
     }
   }, [matchSeconds, periodSeconds, isAlerting, matchState, playAlertSound, settings, isAlarmMuted]);
@@ -303,7 +310,8 @@ const App: React.FC = () => {
       ...p, 
       timePlayed: 0, 
       lastEntryTime: p.onField ? 0 : undefined,
-      lastExitTime: undefined
+      lastExitTime: p.onField ? undefined : 0,
+      subCount: 0
     })));
     setMatchSeconds(0);
     setPeriodSeconds(0);
@@ -346,10 +354,8 @@ const App: React.FC = () => {
     setPeriodSeconds(newSeconds);
     setMatchSeconds(prev => Math.max(0, prev + delta));
     
-    // Reschedule if playing and significant change
-    if (matchState === MatchState.PLAYING) {
-      scheduleGameNotifications(newSeconds);
-    }
+    // Native notifications should only be scheduled when entering the background.
+    // If the user advances the time in the foreground, we rely entirely on the React JS loop!
   };
 
   const resetToSetup = (e: React.MouseEvent) => {
@@ -384,8 +390,18 @@ const App: React.FC = () => {
   const currentFieldCount = useMemo(() => activePlayers.filter(p => p.onField).length, [activePlayers]);
   const canJoinField = currentFieldCount < settings.maxPlayersOnField;
   
-  const fieldPlayersSorted = useMemo(() => activePlayers.filter(p => p.onField && !p.isGK).sort((a, b) => b.timePlayed - a.timePlayed), [activePlayers]);
-  const benchPlayersSorted = useMemo(() => activePlayers.filter(p => !p.onField).sort((a, b) => a.timePlayed - b.timePlayed), [activePlayers]);
+  const fieldPlayersSorted = useMemo(() => activePlayers.filter(p => p.onField && !p.isGK).sort((a, b) => {
+    const aEntry = a.lastEntryTime ?? -1;
+    const bEntry = b.lastEntryTime ?? -1;
+    if (aEntry !== bEntry) return aEntry - bEntry;
+    return b.timePlayed - a.timePlayed;
+  }), [activePlayers]);
+  const benchPlayersSorted = useMemo(() => activePlayers.filter(p => !p.onField).sort((a, b) => {
+    const aExit = a.lastExitTime ?? -1;
+    const bExit = b.lastExitTime ?? -1;
+    if (aExit !== bExit) return aExit - bExit;
+    return a.timePlayed - b.timePlayed;
+  }), [activePlayers]);
   const gk = useMemo(() => activePlayers.find(p => p.isGK), [activePlayers]);
   
   const currentMatchTeam = teams.find(t => t.id === activeTeamId) || INITIAL_TEAM;
@@ -536,19 +552,24 @@ const App: React.FC = () => {
         />
       )}
 
-      {isHistoryOpen && (
-        <HistoryScreen
-          history={history}
-          onClose={() => setIsHistoryOpen(false)}
-          onDeleteMatch={(id) => setHistory(prev => prev.filter(m => m.id !== id))}
-          onGenerateDemo={() => {
-            const demoMatches = generateDemoHistory(teams[0]);
-            setHistory(prev => [...prev, ...demoMatches]);
-          }}
-        />
-      )}
-      
-      <ConfirmDialog 
+        {isHistoryOpen && (
+          <HistoryScreen
+            history={history}
+            onClose={() => setIsHistoryOpen(false)}
+            onDeleteMatch={(id) => setHistory(prev => prev.filter(m => m.id !== id))}
+            onGenerateDemo={() => {
+              const demoMatches = generateDemoHistory(teams[0]);
+              setHistory(prev => [...prev, ...demoMatches]);
+            }}
+          />
+        )}
+        
+        <div className="mt-auto pt-8 text-center text-[9px] font-black text-slate-700 uppercase tracking-widest opacity-60">
+          FairPlay Coach v1.0.6<br/>
+          &copy; {new Date().getFullYear()} NextLab
+        </div>
+
+        <ConfirmDialog 
           isOpen={!!confirmDialog}
           title={confirmDialog?.title || ""}
           message={confirmDialog?.message || ""}
@@ -662,7 +683,11 @@ const App: React.FC = () => {
             <p className="font-black text-sm uppercase tracking-widest text-white flex-grow">{t('game.rotationRecommended')}</p>
             {!isAlarmMuted && (
               <button 
-                onClick={(e) => { e.stopPropagation(); setIsAlarmMuted(true); }}
+                onClick={(e) => { 
+                  e.stopPropagation(); 
+                  setIsAlarmMuted(true); 
+                  LocalNotifications.cancel({ notifications: [{ id: 1 }] }).catch(console.error);
+                }}
                 className="bg-red-600 text-white px-4 py-2 rounded-xl font-black text-xs uppercase shadow-md active:scale-95 transition-transform"
               >
                 {t('game.stopAlarm', 'STOP')}
@@ -677,7 +702,7 @@ const App: React.FC = () => {
             {isAlerting && <span className="text-orange-500 animate-bounce">{t('game.exitQuestion')}</span>}
           </div>
           {gk && <PlayerCard player={gk} isSuggested={false} onSubRequest={setSelectedPlayerId} onAdjustTime={(id, d) => setPlayers(ps => ps.map(p => p.id === id ? {...p, timePlayed: Math.max(0, p.timePlayed+d)} : p))} matchSeconds={matchSeconds} />}
-          {fieldPlayersSorted.map(p => <PlayerCard key={p.id} player={p} isSuggested={p.id === (fieldPlayersSorted[0]?.id || null) && isAlerting} onSubRequest={setSelectedPlayerId} onAdjustTime={(id, d) => setPlayers(ps => ps.map(p => p.id === id ? {...p, timePlayed: Math.max(0, p.timePlayed+d)} : p))} matchSeconds={matchSeconds} />)}
+          {fieldPlayersSorted.map((p, index) => <PlayerCard key={p.id} player={p} subRank={index + 1} isSuggested={p.id === (fieldPlayersSorted[0]?.id || null) && isAlerting} onSubRequest={setSelectedPlayerId} onAdjustTime={(id, d) => setPlayers(ps => ps.map(p => p.id === id ? {...p, timePlayed: Math.max(0, p.timePlayed+d)} : p))} matchSeconds={matchSeconds} />)}
         </section>
 
         <section className="mb-10">
@@ -685,7 +710,7 @@ const App: React.FC = () => {
             <span>{t('game.bench')} ({benchPlayersSorted.length})</span>
             {isAlerting && <span className="text-blue-500 animate-bounce">{t('game.entryQuestion')}</span>}
           </div>
-          {benchPlayersSorted.map(p => <PlayerCard key={p.id} player={p} isSuggested={p.id === (benchPlayersSorted[0]?.id || null) && isAlerting} onSubRequest={setSelectedPlayerId} onAdjustTime={(id, d) => setPlayers(ps => ps.map(p => p.id === id ? {...p, timePlayed: Math.max(0, p.timePlayed+d)} : p))} matchSeconds={matchSeconds} />)}
+          {benchPlayersSorted.map((p, index) => <PlayerCard key={p.id} player={p} subRank={index + 1} isSuggested={p.id === (benchPlayersSorted[0]?.id || null) && isAlerting} onSubRequest={setSelectedPlayerId} onAdjustTime={(id, d) => setPlayers(ps => ps.map(p => p.id === id ? {...p, timePlayed: Math.max(0, p.timePlayed+d)} : p))} matchSeconds={matchSeconds} />)}
         </section>
 
         {absentPlayers.length > 0 && <section className="mt-12 opacity-60">
@@ -708,7 +733,8 @@ const App: React.FC = () => {
                   ...p, 
                   onField: !p.onField,
                   lastEntryTime: isEntering ? matchSeconds : (p.onField ? undefined : p.lastEntryTime),
-                  lastExitTime: !isEntering ? matchSeconds : p.lastExitTime // Set exit time if leaving
+                  lastExitTime: !isEntering ? matchSeconds : p.lastExitTime, // Set exit time if leaving
+                  subCount: (p.subCount || 0) + 1
                 };
              }
              return p;

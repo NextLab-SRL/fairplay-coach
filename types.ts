@@ -10,6 +10,7 @@ export interface Player {
   isAbsent: boolean;
   lastEntryTime?: number; // timestamp in matchSeconds
   lastExitTime?: number; // timestamp in matchSeconds when player last LEFT the field
+  subCount?: number;
 }
 
 export interface Team {
