@@ -43,10 +43,7 @@ const App: React.FC = () => {
   const [history, setHistory] = useState<MatchRecord[]>([]);
   const [currentMatchEvents, setCurrentMatchEvents] = useState<MatchEvent[]>([]);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
-  
   const audioContextRef = useRef<AudioContext | null>(null);
-  const audioBufferRef = useRef<AudioBuffer | null>(null);
-  const audioSourceRef = useRef<AudioBufferSourceNode | null>(null);
   
   const [confirmDialog, setConfirmDialog] = useState<{title: string, message: string, onConfirm: () => void} | null>(null);
 
@@ -96,13 +93,8 @@ const App: React.FC = () => {
         const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
         const ctx = new AudioContextClass();
         audioContextRef.current = ctx;
-        const response = await fetch('/rotation_alarm.wav');
-        if (response.ok) {
-          const arrayBuffer = await response.arrayBuffer();
-          audioBufferRef.current = await ctx.decodeAudioData(arrayBuffer);
-        }
       } catch (err) {
-        console.error('Failed to load audio buffer', err);
+        console.error('Failed to init audio context', err);
       }
     };
     initApp();
@@ -256,39 +248,47 @@ const App: React.FC = () => {
     }
   }, []);
 
+  const playForegroundAlarm = useCallback(() => {
+    try {
+      if (audioContextRef.current) {
+        if (audioContextRef.current.state === 'suspended') {
+          audioContextRef.current.resume().catch(() => {});
+        }
+        const oscillator = audioContextRef.current.createOscillator();
+        const gainNode = audioContextRef.current.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(440, audioContextRef.current.currentTime);
+        
+        // Emulate the 0.5s pulse
+        gainNode.gain.setValueAtTime(1, audioContextRef.current.currentTime);
+        gainNode.gain.setValueAtTime(1, audioContextRef.current.currentTime + 0.5);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContextRef.current.currentTime + 0.6);
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContextRef.current.destination);
+        oscillator.start();
+        oscillator.stop(audioContextRef.current.currentTime + 0.6);
+      }
+    } catch (e) {
+      console.error('Foreground synthetic alarm failed', e);
+    }
+  }, []);
+
   useEffect(() => {
     let alarmInterval: ReturnType<typeof setInterval>;
     if (isAlerting && matchState === MatchState.PLAYING && !isAlarmMuted) {
       
-      if (audioContextRef.current && audioBufferRef.current) {
-        if (audioContextRef.current.state === 'suspended') {
-          audioContextRef.current.resume().catch(() => {});
-        }
-        try {
-          const source = audioContextRef.current.createBufferSource();
-          source.buffer = audioBufferRef.current;
-          source.loop = true;
-          source.connect(audioContextRef.current.destination);
-          source.start();
-          audioSourceRef.current = source;
-        } catch (e) {
-          console.error('Failed to start audio source', e);
-        }
-      }
-
+      playForegroundAlarm();
+      
       alarmInterval = setInterval(() => {
+        playForegroundAlarm();
         try { Haptics.impact({ style: ImpactStyle.Heavy }); } catch(e){}
       }, 1000);
     }
     return () => {
       clearInterval(alarmInterval);
-      if (audioSourceRef.current) {
-        try { audioSourceRef.current.stop(); } catch(e){}
-        audioSourceRef.current.disconnect();
-        audioSourceRef.current = null;
-      }
     };
-  }, [isAlerting, matchState, isAlarmMuted]);
+  }, [isAlerting, matchState, isAlarmMuted, playForegroundAlarm]);
 
   useEffect(() => {
     const listener = CapacitorApp.addListener('appStateChange', ({ isActive }) => {
