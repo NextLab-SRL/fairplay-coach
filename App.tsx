@@ -44,6 +44,10 @@ const App: React.FC = () => {
   const [currentMatchEvents, setCurrentMatchEvents] = useState<MatchEvent[]>([]);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const audioBufferRef = useRef<AudioBuffer | null>(null);
+  const audioSourceRef = useRef<AudioBufferSourceNode | null>(null);
+  
   const [confirmDialog, setConfirmDialog] = useState<{title: string, message: string, onConfirm: () => void} | null>(null);
 
   useEffect(() => {
@@ -86,6 +90,19 @@ const App: React.FC = () => {
         setSettings(DEFAULT_PRESETS[0].settings);
         setSelectedPresetId(DEFAULT_PRESETS[0].id);
         await saveAppData({ teams: [INITIAL_TEAM], presets: DEFAULT_PRESETS, settings: DEFAULT_PRESETS[0].settings });
+      }
+      
+      try {
+        const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
+        const ctx = new AudioContextClass();
+        audioContextRef.current = ctx;
+        const response = await fetch('/rotation_alarm.wav');
+        if (response.ok) {
+          const arrayBuffer = await response.arrayBuffer();
+          audioBufferRef.current = await ctx.decodeAudioData(arrayBuffer);
+        }
+      } catch (err) {
+        console.error('Failed to load audio buffer', err);
       }
     };
     initApp();
@@ -233,32 +250,45 @@ const App: React.FC = () => {
     return () => clearInterval(interval);
   }, [matchState]);
 
-  const alarmAudio = useMemo(() => new Audio('rotation_alarm.wav'), []);
   const unlockAudio = useCallback(() => {
-    const playPromise = alarmAudio.play();
-    if (playPromise !== undefined) {
-      playPromise.then(() => {
-        alarmAudio.pause();
-        alarmAudio.currentTime = 0;
-      }).catch(() => {});
+    if (audioContextRef.current && audioContextRef.current.state === 'suspended') {
+      audioContextRef.current.resume().catch(() => {});
     }
-  }, [alarmAudio]);
+  }, []);
 
   useEffect(() => {
     let alarmInterval: ReturnType<typeof setInterval>;
     if (isAlerting && matchState === MatchState.PLAYING && !isAlarmMuted) {
-      alarmAudio.loop = true;
-      alarmAudio.play().catch(e => console.log('Audio playback failed', e));
+      
+      if (audioContextRef.current && audioBufferRef.current) {
+        if (audioContextRef.current.state === 'suspended') {
+          audioContextRef.current.resume().catch(() => {});
+        }
+        try {
+          const source = audioContextRef.current.createBufferSource();
+          source.buffer = audioBufferRef.current;
+          source.loop = true;
+          source.connect(audioContextRef.current.destination);
+          source.start();
+          audioSourceRef.current = source;
+        } catch (e) {
+          console.error('Failed to start audio source', e);
+        }
+      }
+
       alarmInterval = setInterval(() => {
         try { Haptics.impact({ style: ImpactStyle.Heavy }); } catch(e){}
       }, 1000);
     }
     return () => {
       clearInterval(alarmInterval);
-      alarmAudio.pause();
-      alarmAudio.currentTime = 0;
+      if (audioSourceRef.current) {
+        try { audioSourceRef.current.stop(); } catch(e){}
+        audioSourceRef.current.disconnect();
+        audioSourceRef.current = null;
+      }
     };
-  }, [isAlerting, matchState, isAlarmMuted, alarmAudio]);
+  }, [isAlerting, matchState, isAlarmMuted]);
 
   useEffect(() => {
     const listener = CapacitorApp.addListener('appStateChange', ({ isActive }) => {
