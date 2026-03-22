@@ -234,6 +234,15 @@ const App: React.FC = () => {
   }, [matchState]);
 
   const alarmAudio = useMemo(() => new Audio('rotation_alarm.wav'), []);
+  const unlockAudio = useCallback(() => {
+    const playPromise = alarmAudio.play();
+    if (playPromise !== undefined) {
+      playPromise.then(() => {
+        alarmAudio.pause();
+        alarmAudio.currentTime = 0;
+      }).catch(() => {});
+    }
+  }, [alarmAudio]);
 
   useEffect(() => {
     let alarmInterval: ReturnType<typeof setInterval>;
@@ -306,6 +315,7 @@ const App: React.FC = () => {
   };
 
   const startNewMatch = (team: Team) => {
+    unlockAudio();
     setActiveTeamId(team.id);
     setPlayers(team.players.map(p => ({ 
       ...p, 
@@ -351,6 +361,7 @@ const App: React.FC = () => {
   };
 
   const adjustMatchTime = (delta: number) => {
+    unlockAudio();
     const newSeconds = Math.max(0, periodSeconds + delta);
     setPeriodSeconds(newSeconds);
     setMatchSeconds(prev => Math.max(0, prev + delta));
@@ -603,7 +614,10 @@ const App: React.FC = () => {
           <div className="w-12 flex justify-end">
             {matchState !== MatchState.FINISHED ? (
               <button 
-                onClick={() => setMatchState(matchState === MatchState.PLAYING ? MatchState.PAUSED : MatchState.PLAYING)} 
+                onClick={() => {
+                  unlockAudio();
+                  setMatchState(matchState === MatchState.PLAYING ? MatchState.PAUSED : MatchState.PLAYING);
+                }} 
                 className={`w-12 h-12 rounded-xl flex items-center justify-center text-white shadow-lg active:scale-90 ${matchState === MatchState.PLAYING ? 'bg-orange-500' : 'bg-green-500'}`}
               >
                 {matchState === MatchState.PLAYING ? (
